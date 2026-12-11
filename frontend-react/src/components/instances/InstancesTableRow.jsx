@@ -121,7 +121,7 @@ function InstancesTableRow({
           {/* Connect Button/Span */}
           {instance.host_ip_address && instance.port ? (
             <a
-              href={`steam://connect/${instance.host_ip_address}:${instance.port}`}
+              href={`steam://run/282440//%20+connect%20${instance.host_ip_address}:${instance.port}`}
               title="Connect via Steam"
               className="inline-flex items-center justify-center p-1 rounded text-gray-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-gray-200 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-slate-900"
               target="_blank"

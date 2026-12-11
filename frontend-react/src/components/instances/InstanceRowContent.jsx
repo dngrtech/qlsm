@@ -112,7 +112,7 @@ export default function InstanceRowContent({
                     host.ip_address &&
                     inst.port && (
                         <a
-                            href={`steam://connect/${host.ip_address}:${inst.port}`}
+                            href={`steam://run/282440//%20+connect%20${host.ip_address}:${inst.port}`}
                             className="btn-connect"
                         >
                             <Zap size={12} /> Connect

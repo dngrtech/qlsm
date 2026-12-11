@@ -385,7 +385,7 @@ export default function HostDetailDrawer({
                                   <p className="text-xs text-theme-muted font-mono">Port: {inst.port}</p>
                                 </div>
                                 {internalHost.ip_address && inst.port ? (
-                                  <a href={`steam://connect/${internalHost.ip_address}:${inst.port}`} className="btn-connect" style={{ padding: '4px 10px', fontSize: '11px' }}>
+                                  <a href={`steam://run/282440//%20+connect%20${internalHost.ip_address}:${inst.port}`} className="btn-connect" style={{ padding: '4px 10px', fontSize: '11px' }}>
                                     <Zap size={12} /> Connect
                                   </a>
                                 ) : (
