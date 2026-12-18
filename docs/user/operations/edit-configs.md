@@ -198,6 +198,12 @@ Use **New**, **Upload**, **Rename**, and **Delete** to stage plugin file changes
 
 Font files are shown the same way — binary, download/replace-only — but without the description field. Like any other file in this tab, they always sync to the instance or preset; there's no separate "enable" toggle for a font, since it's just an asset your plugin's own code loads at runtime.
 
+### Record match demos on minqlxtended
+
+On a host built or rebuilt with minqlxtended v1.1.1, sync the shared plugins, enable **match_demos** in **Plugins**, set `set sv_demoRecord "1"` in `server.cfg`, then save and restart the instance. Each player gets a separate demo with about ten seconds of the final scoreboard. A disconnect, map change or restart can end the recording sooner.
+
+If you previously used `sv_demoCut 1`, enable **match_demos** when upgrading to keep per-match archives. Remove `sv_demoCut` and move any custom `sv_demoCutJoinLead` value to `qlx_matchDemosJoinLead` (default 15 seconds). Set `qlx_matchDemosKeepCaptures 1` to keep raw recordings alongside the match files.
+
 ### Python Dependency Auto-Install
 
 On built-in runtimes, QLSM runs `pip install -r requirements.txt` when you deploy or sync configs if your plugin directory contains that file.

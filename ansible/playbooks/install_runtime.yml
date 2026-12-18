@@ -34,7 +34,7 @@
     common_assets_dir: "/home/ql/assets/common"
     minqlx_build_dir: "/tmp/minqlx-build"
     minqlxtended_git_repo: "https://github.com/tjone270/minqlxtended.git"
-    minqlxtended_git_version: "411591a2f6f8ad26949ee4c83758149d5b95f7ab"
+    minqlxtended_git_version: "1a6ccc1a3d6426da92c909e04dd4c1c859e052ee"
     minqlxtended_shared_dir: "/home/ql/minqlxtended-shared"
     runtime_deps_root: "/home/ql/runtime-deps"
     runtime_build_packages: [build-essential, git, python3-dev, python3-pip, python3-venv]
