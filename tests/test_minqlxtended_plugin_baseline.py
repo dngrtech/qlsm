@@ -16,14 +16,14 @@ MANIFEST_PATH = os.path.join(BASELINE_DIR, 'manifest.json')
 UPSTREAM_COMMIT = 'd93a3ce758bac650ad1b00ff4850f06873c914a9'
 UPSTREAM_REPO = 'https://github.com/tjone270/minqlxtended-plugins'
 
-# The 33 plugins upstream ships at the pinned commit. Listed rather than
+# The 33 baseline plugins plus match_demos.py from 3780c313. Listed rather than
 # globbed so an accidental deletion fails loudly instead of silently shrinking
 # the baseline.
 UPSTREAM_PLUGINS = [
     'aliases.py', 'balance.py', 'ban.py', 'branding.py', 'clan.py',
     'custom_votes.py', 'dictionary.py', 'docs.py', 'essentials.py', 'fun.py',
     'infectedmm.py', 'lan.py', 'last_in.py', 'leaverban.py', 'log.py',
-    'maptools.py', 'motd.py', 'names.py', 'permission.py', 'plugin_manager.py',
+    'maptools.py', 'match_demos.py', 'motd.py', 'names.py', 'permission.py', 'plugin_manager.py',
     'pummel.py', 'queue.py', 'raw.py', 'scores.py', 'silence.py', 'solorace.py',
     'stats.py', 'sv_fps.py', 'untracked.py', 'votecommands.py', 'votestats.py',
     'vpnblock.py', 'workshop.py',

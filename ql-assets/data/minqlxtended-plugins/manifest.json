@@ -72,6 +72,10 @@
       "origin": "upstream",
       "sha256": "460797e9bad66a5e014c27c00f9f422847e5fbf6903552ff9ee48b61dfdc9a33"
     },
+    "match_demos.py": {
+      "origin": "upstream",
+      "sha256": "7d1c9559db6116efea6724b55452866c31cf73f0f97d04061349c99eb06d2076"
+    },
     "motd.py": {
       "origin": "upstream",
       "sha256": "b564755115264ad26d533c27a4b4fea50dc7ec93e39ea3e08ca9da70780f4842"

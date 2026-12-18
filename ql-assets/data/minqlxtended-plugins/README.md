@@ -9,9 +9,8 @@ Anything here is available to an instance whether or not a preset ships it.
 
 ## QLSM's own plugins
 
-Seven files here are **not** upstream. They are QLSM's own plugins, ported to the
-minqlxtended API, and `manifest.json` marks each `"origin": "qlsm"` so a diff against
-upstream skips them. Their minqlx originals live in `ql-assets/data/minqlx-plugins/`.
+The manifest marks the eight QLSM ports below with `"origin": "qlsm"`.
+Their minqlx originals live in `ql-assets/data/minqlx-plugins/`.
 
 | File | Notes |
 |---|---|
@@ -24,10 +23,8 @@ upstream skips them. Their minqlx originals live in `ql-assets/data/minqlx-plugi
 | `lgacc.py` | Private per-life LG accuracy after each kill/death (`!lgacc`, `!lgacc enemy`). Read-only: reads the per-weapon `shots_fired`/`shots_hit` arrays at the LG index and never resets them. |
 | `suppress_join_msg.py` | Suppresses the "joined the battle" centre-print. |
 
-`serverchecker.py`, `reset_acc.py` and `suppress_join_msg.py` are baseline-only: present
-in every instance's plugin directory, but not in `default-minqlxtended`'s `scripts/`, so
-the picker does not offer them. The other four mirror the minqlx default preset, which
-ships exactly those four.
+The default minqlxtended preset carries every baseline plugin except
+`serverchecker.py`, which QLSM manages for each instance.
 
 > ⚠️ **Port from `ql-assets/data/minqlx-plugins/`, never from a preset's `scripts/`.**
 > The two copies of `specqueue.py` on the minqlx side have diverged, and the preset copy
@@ -37,9 +34,9 @@ ships exactly those four.
 
 ## Locally patched upstream files
 
-Ten files here started as upstream and now carry QLSM patches. They keep
+Eleven files here started as upstream and now carry QLSM patches. They keep
 `"origin": "upstream"` — that field records **lineage**, not whether the bytes still
-match, and `tests/test_minqlxtended_plugin_baseline.py` asserts all 33 upstream
+match, and `tests/test_minqlxtended_plugin_baseline.py` asserts all 34 upstream
 filenames are marked that way. So the manifest cannot tell you which files diverge, and
 this table is the only record. **Keep it current when patching another one.**
 
@@ -48,6 +45,7 @@ diff it against ours, and reapply. None of them is large.
 
 | File | Local change |
 |---|---|
+| `match_demos.py` | Adapted from [3780c313](https://github.com/tjone270/minqlxtended-plugins/blob/3780c31303d0c3bbbda768218fd723a26e89aa89/match_demos.py) for v1.1.1. Preserve QLSM’s ten-second intermission window and separate early disconnects when updating. Later multi-POV revisions require a newer engine API. |
 | `branding.py` | `qlx_brandingMapCredit` defaults to `0` instead of upstream's `1`. |
 | `aliases.py` | `cmd_setnoaliases` returns `Return.STOP_ALL` on a failed identifier resolve, matching `cmd_alias`, instead of a bare `return`. |
 | `balance.py` | Four fixes: bounded roster re-fetch (`MAX_REFETCH`); server-wide cooldown on the four commands that hit the ratings API (`COMMAND_COOLDOWN`); `self.game` None-guards on the nine sites that read `type_short`/`state`; per-player re-resolve in `execute_suggestion`'s delayed stat restore. |
@@ -59,7 +57,7 @@ diff it against ours, and reapply. None of them is large.
 | `names.py` | v1.1.0: maintain accepted client baselines, check enforcement eligibility on every restore, lazily hydrate reloaded online players, and bound synchronous self-assignment guards. |
 | `vpnblock.py` | `_update_cache`'s four messages go through `_msg_next_frame` instead of calling `self.msg()` from the worker thread. |
 
-All but `branding.py`, `motd.py` and `names.py` came from the review recorded in
+All but `match_demos.py`, `branding.py`, `motd.py` and `names.py` came from the review recorded in
 `docs/findings/2026-08-27-minqlxtended-upstream-plugin-review.md`. The other 23 upstream
 files are byte-identical to the pinned commit.
 

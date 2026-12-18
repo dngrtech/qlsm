@@ -13,7 +13,7 @@
     # without editing the playbook: -e on a manual run, or an addon's
     # host.setup contribution (addons/README.md).
     minqlxtended_git_repo: "https://github.com/tjone270/minqlxtended.git"
-    minqlxtended_git_version: "411591a2f6f8ad26949ee4c83758149d5b95f7ab"
+    minqlxtended_git_version: "1a6ccc1a3d6426da92c909e04dd4c1c859e052ee"
     minqlxtended_shared_dir: "/home/ql/minqlxtended-shared"
 
   tasks:

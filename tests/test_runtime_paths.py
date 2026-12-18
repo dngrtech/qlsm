@@ -84,7 +84,7 @@ def test_minqlxtended_paths_match_the_p0_spike():
     assert paths["launch_script"] == "run_server_x64_minqlxtended.sh"
     assert paths["log_filename"] == "minqlxtended.log"
     assert paths["git_repo"] == "https://github.com/tjone270/minqlxtended.git"
-    assert paths["git_version"] == "411591a2f6f8ad26949ee4c83758149d5b95f7ab"
+    assert paths["git_version"] == "1a6ccc1a3d6426da92c909e04dd4c1c859e052ee"
     assert paths["os_name"] == "Ubuntu 24.04 LTS x64"
     assert paths["os_family"] == "ubuntu"
     assert paths["os_type"] == "ubuntu"
