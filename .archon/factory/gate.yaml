@@ -18,8 +18,8 @@ auto_merge:
     - "ui/static/**"
     - "ui/data/**"
     - "ui/routes/{binary_meta,cvar_catalog,notification,server_status}_routes.py"
-    - "ui/{builtin_presets,constants,font_files,general_utils,job_events,job_events_listener,notifications,pending_changes,update_checks,vite_helpers,vultr_plans}.py"
-    - "ui/{plugin_compat,plugin_manifest,preset_compat,preset_keep_cvars}.py"
+    - "ui/{builtin_presets,font_files,general_utils,job_events,job_events_listener,notifications,pending_changes,update_checks,vite_helpers,vultr_plans}.py"
+    - "ui/{plugin_compat,plugin_manifest,preset_compat}.py"
   no_test_needed: *quiet               # land.md judges whether a test is missing
 guard:
   # A change to these needs the owner's answer to that exact change. .archon/** is always protected.
