@@ -1,0 +1,8 @@
+# Settings of the Archon Software Factory for this project. The owner's copy of the pack reads this file too.
+settings:
+  build_policy: .archon/factory/build.md
+  land_policy: .archon/factory/land.md
+  # The owner's merge check. It runs .archon/factory/check.sh.
+  validate_command: ~/.archon/factory/bin/factory-gate
+  # A change that land.md and gate.yaml both allow merges without a question. A merge to main also deploys to production.
+  land_gate: policy

@@ -156,6 +156,15 @@ docs/*
 !docs/user/
 !docs/user/**
 
+# ── Software factory profile ─────────────────────────────────────────────────
+!.archon/
+.archon/*
+!.archon/config.yaml
+!.archon/factory/
+!.archon/factory/**
+!.archon/packs/
+!.archon/packs/**
+
 # ── Re-ignore runtime artifacts inside included dirs ──────────────────────────
 __pycache__/
 *.pyc
