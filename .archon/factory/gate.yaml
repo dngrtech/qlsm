@@ -4,7 +4,7 @@ approval: policy                       # a merge needs no answer when both this 
 # A merge to main also deploys. A deploy that fails switches merging without an answer off. `factory auto on` allows it again.
 deploy: { workflow: docker-publish.yml, timeout_minutes: 60 }
 # A file that is on no list here asks the owner. Left out on purpose: migrations and models, sign-in, users and permissions,
-# secrets and backups, dependencies, deployment, and everything that runs on a game server or sends it commands.
+# secrets and backups, uploads, dependencies, deployment, and everything that runs on a game server or sends it commands.
 auto_merge:
   most_lines: 1000                     # added and removed, tests not counted
   files: &quiet
@@ -17,10 +17,9 @@ auto_merge:
     - "frontend-react/public/**"
     - "ui/static/**"
     - "ui/data/**"
-    - "ui/routes/{binary_meta,cvar_catalog,draft,factory,notification,preset_api,preset_import,script,server_status}_routes.py"
-    - "ui/routes/preset_import_validation.py"
+    - "ui/routes/{binary_meta,cvar_catalog,notification,server_status}_routes.py"
     - "ui/{builtin_presets,constants,font_files,general_utils,job_events,job_events_listener,notifications,pending_changes,update_checks,vite_helpers,vultr_plans}.py"
-    - "ui/{plugin_compat,plugin_manifest,plugin_upload_validation,preset_compat,preset_keep_cvars,preset_support}.py"
+    - "ui/{plugin_compat,plugin_manifest,preset_compat,preset_keep_cvars}.py"
   no_test_needed: *quiet               # land.md judges whether a test is missing
 guard:
   # A change to these needs the owner's answer to that exact change. .archon/** is always protected.
@@ -31,7 +30,8 @@ guard:
     - "mkdocs.yml"                       # its hooks can run code in GitHub Actions
     - "**/.gitattributes"                # it can hide changed lines from the size limit
     # Sign-in, users and permissions in the browser.
-    - "frontend-react/src/services/auth*"
+    - "frontend-react/src/services/{auth,api}*"
+    - "frontend-react/src/{App,main}.jsx"
     - "frontend-react/src/contexts/AuthContext.jsx"
     - "frontend-react/src/components/ProtectedRoute.jsx"
     - "frontend-react/src/components/{users,operators}/**"
@@ -50,7 +50,7 @@ guard:
     files:
       - "tests/**/*.py"
       - "frontend-react/src/**/*.test.*"
-    skip_markers: ["@pytest.mark.skip", "@pytest.mark.xfail", "marks=pytest.mark.", ".fails(", "pytest.skip(", "pytest.xfail(", "importorskip", "@unittest.skip", "skipTest(", ".skip(", ".skip.each(", ".skipIf(", ".only(", ".todo(", "xit(", "xdescribe("]
+    skip_markers: ["mark.skip", "mark.xfail", "pytestmark", "collect_ignore", ".runIf(", ".fails(", "pytest.skip(", "pytest.xfail(", "importorskip", "@unittest.skip", "skipTest(", ".skip(", ".skip.each(", ".skipIf(", ".only(", ".todo(", "xit(", "xdescribe("]
     assert_markers: ["assert ", "self.assert", "self.fail(", "pytest.raises(", ".assert_", "expect("]
 # A part is skipped when a merge changes only files under its `skip_when_only`. A file on no list runs every part, so
 # leave a file out when in doubt.
