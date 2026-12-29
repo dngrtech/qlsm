@@ -172,6 +172,35 @@ describe('PluginManifestEditorModal', () => {
     expect(screen.getByRole('option', { name: /integer \(unrecognized\)/ })).toBeInTheDocument();
   });
 
+  it('names the cvar and command remove buttons, and each removes its own row', () => {
+    const twoRows = {
+      id: 10,
+      plugins: [{
+        filename: 'x.py',
+        cvars: [{ cvar: 'qlx_first' }, { cvar: 'qlx_second' }],
+        commands: [{ name: 'first' }, { name: 'second' }],
+      }],
+    };
+    render(<PluginManifestEditorModal isOpen onClose={vi.fn()} repo={twoRows} />);
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Remove cvar' })[1]);
+    expect(screen.queryByDisplayValue('qlx_second')).not.toBeInTheDocument();
+    expect(screen.getByDisplayValue('qlx_first')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('second')).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Remove command' })[1]);
+    expect(screen.queryByDisplayValue('second')).not.toBeInTheDocument();
+    expect(screen.getByDisplayValue('first')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('qlx_first')).toBeInTheDocument();
+
+    // A title alone would satisfy the name queries above, so check both.
+    for (const name of ['Remove cvar', 'Remove command']) {
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveAttribute('title', name);
+      expect(button).toHaveAttribute('aria-label', name);
+    }
+  });
+
   describe('addons', () => {
     const withAddons = {
       id: 7,
