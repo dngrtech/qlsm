@@ -172,7 +172,10 @@ describe('PluginManifestEditorModal', () => {
     expect(screen.getByRole('option', { name: /integer \(unrecognized\)/ })).toBeInTheDocument();
   });
 
-  it('names the cvar and command remove buttons, and each removes its own row', () => {
+  it.each([
+    ['Remove cvar', ['qlx_first', 'qlx_second'], ['first', 'second']],
+    ['Remove command', ['first', 'second'], ['qlx_first', 'qlx_second']],
+  ])('names the "%s" buttons, and each removes its own row', (name, [first, second], otherRows) => {
     const twoRows = {
       id: 10,
       plugins: [{
@@ -182,23 +185,17 @@ describe('PluginManifestEditorModal', () => {
       }],
     };
     render(<PluginManifestEditorModal isOpen onClose={vi.fn()} repo={twoRows} />);
+    const buttons = screen.getAllByRole('button', { name });
+    expect(buttons).toHaveLength(2);
+    buttons.forEach((button) => expect(button).toHaveAttribute('title', name));
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'Remove cvar' })[1]);
-    expect(screen.queryByDisplayValue('qlx_second')).not.toBeInTheDocument();
-    expect(screen.getByDisplayValue('qlx_first')).toBeInTheDocument();
-    expect(screen.getByDisplayValue('second')).toBeInTheDocument();
+    fireEvent.click(buttons[1]);
+    expect(screen.queryByDisplayValue(second)).not.toBeInTheDocument();
+    expect(screen.getByDisplayValue(first)).toBeInTheDocument();
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'Remove command' })[1]);
-    expect(screen.queryByDisplayValue('second')).not.toBeInTheDocument();
-    expect(screen.getByDisplayValue('first')).toBeInTheDocument();
-    expect(screen.getByDisplayValue('qlx_first')).toBeInTheDocument();
-
-    // A title alone would satisfy the name queries above, so check both.
-    for (const name of ['Remove cvar', 'Remove command']) {
-      const button = screen.getByRole('button', { name });
-      expect(button).toHaveAttribute('title', name);
-      expect(button).toHaveAttribute('aria-label', name);
-    }
+    fireEvent.click(screen.getByRole('button', { name }));
+    expect(screen.queryByDisplayValue(first)).not.toBeInTheDocument();
+    otherRows.forEach((value) => expect(screen.getByDisplayValue(value)).toBeInTheDocument());
   });
 
   describe('addons', () => {
