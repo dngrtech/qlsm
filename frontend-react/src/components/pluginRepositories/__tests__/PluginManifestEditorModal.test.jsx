@@ -172,6 +172,32 @@ describe('PluginManifestEditorModal', () => {
     expect(screen.getByRole('option', { name: /integer \(unrecognized\)/ })).toBeInTheDocument();
   });
 
+  it.each([
+    ['Remove cvar', ['qlx_first', 'qlx_second'], ['first', 'second']],
+    ['Remove command', ['first', 'second'], ['qlx_first', 'qlx_second']],
+  ])('names the "%s" buttons, and each removes its own row', (name, [first, second], otherRows) => {
+    const twoRows = {
+      id: 10,
+      plugins: [{
+        filename: 'x.py',
+        cvars: [{ cvar: 'qlx_first' }, { cvar: 'qlx_second' }],
+        commands: [{ name: 'first' }, { name: 'second' }],
+      }],
+    };
+    render(<PluginManifestEditorModal isOpen onClose={vi.fn()} repo={twoRows} />);
+    const buttons = screen.getAllByRole('button', { name });
+    expect(buttons).toHaveLength(2);
+    buttons.forEach((button) => expect(button).toHaveAttribute('title', name));
+
+    fireEvent.click(buttons[1]);
+    expect(screen.queryByDisplayValue(second)).not.toBeInTheDocument();
+    expect(screen.getByDisplayValue(first)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name }));
+    expect(screen.queryByDisplayValue(first)).not.toBeInTheDocument();
+    otherRows.forEach((value) => expect(screen.getByDisplayValue(value)).toBeInTheDocument());
+  });
+
   describe('addons', () => {
     const withAddons = {
       id: 7,

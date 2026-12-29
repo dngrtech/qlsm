@@ -81,7 +81,7 @@ function PluginManifestCvarRows({ cvars, onAdd, onUpdate, onRemove }) {
                   className="input-base text-xs flex-1" rows={1} placeholder="description" value={c.description || ''}
                   onChange={(e) => onUpdate(j, { description: e.target.value })}
                 />
-                <button type="button" onClick={() => onRemove(j)} className="btn btn-secondary !px-2 !py-1 flex-shrink-0">
+                <button type="button" onClick={() => onRemove(j)} className="btn btn-secondary !px-2 !py-1 flex-shrink-0" title="Remove cvar" aria-label="Remove cvar">
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
