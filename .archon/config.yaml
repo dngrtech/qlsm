@@ -1,0 +1,6 @@
+# Read by Archon when it creates a worktree for its factory. Other worktrees use setup-worktree.sh.
+worktree:
+  baseBranch: main
+  postCreate:
+    # Copies the agent guidance from the main checkout. Secrets, settings and local configs stay there.
+    - .archon/factory/prepare.sh

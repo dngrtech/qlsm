@@ -1,0 +1,103 @@
+# What the software factory checks before a merge. The factory reads this file from main, never from the change.
+version: 1
+approval: policy                       # a merge needs no answer when both this list and land.md allow it
+# A merge to main also deploys. A deploy that fails switches merging without an answer off. `factory auto on` allows it again.
+deploy: { workflow: docker-publish.yml, timeout_minutes: 60 }
+# A file that is on no list here asks the owner. Left out on purpose: migrations and models, sign-in, users and permissions,
+# secrets and backups, uploads, dependencies, deployment, and everything that runs on a game server or sends it commands.
+auto_merge:
+  most_lines: 1000                     # added and removed, tests not counted
+  files: &quiet
+    - "docs/**"
+    - "README.md"
+    - "VERSION"
+    - "addons/*.md"
+    - "tests/**"
+    - "frontend-react/src/**"
+    - "frontend-react/public/**"
+    - "ui/static/**"
+    - "ui/data/**"
+    - "ui/routes/{binary_meta,cvar_catalog,notification,server_status}_routes.py"
+    - "ui/{builtin_presets,font_files,general_utils,job_events,job_events_listener,notifications,pending_changes,update_checks,vite_helpers,vultr_plans}.py"
+    - "ui/{plugin_compat,plugin_manifest,preset_compat}.py"
+  no_test_needed: *quiet               # land.md judges whether a test is missing
+guard:
+  # A change to these needs the owner's answer to that exact change. .archon/** is always protected.
+  protected:
+    - ".github/**"
+    - "deploy_dev_to_prod.sh"
+    - "**/requirements*.txt"
+    - "mkdocs.yml"                       # its hooks can run code in GitHub Actions
+    - "**/.gitattributes"                # it can hide changed lines from the size limit
+    # Sign-in, users and permissions in the browser.
+    - "frontend-react/src/services/{auth,api}*"
+    - "frontend-react/src/{App,main}.jsx"
+    - "frontend-react/src/contexts/AuthContext.jsx"
+    - "frontend-react/src/components/ProtectedRoute.jsx"
+    - "frontend-react/src/components/{users,operators}/**"
+    - "frontend-react/src/pages/{Login,User,ChangePassword,Operators}*"
+    - "Dockerfile"
+    - "docker-compose.yml"
+    - "terraform/**"
+    # Settings and shared setup of the tests. Patterns, so a new file with another name does not slip past.
+    - "{pytest.ini,.pytest.ini,pytest.toml,.pytest.toml,pyproject.toml,tox.ini,setup.cfg}"
+    - "**/conftest.py"
+    - ".npmrc"
+    - "frontend-react/*"
+    - "frontend-react/src/test/**"
+  # Deleting, skipping or thinning out a test asks the owner too.
+  tests:
+    files:
+      - "tests/**/*.py"
+      - "frontend-react/src/**/*.test.*"
+    skip_markers: ["mark.skip", "mark.xfail", "pytestmark", "collect_ignore", ".runIf(", ".fails(", "pytest.skip(", "pytest.xfail(", "importorskip", "@unittest.skip", "skipTest(", ".skip(", ".skip.each(", ".skipIf(", ".only(", ".todo(", "xit(", "xdescribe("]
+    assert_markers: ["assert ", "self.assert", "self.fail(", "pytest.raises(", ".assert_", "expect("]
+# A part is skipped when a merge changes only files under its `skip_when_only`. A file on no list runs every part, so
+# leave a file out when in doubt.
+parts:
+  - name: backend
+    command: [.archon/factory/check.sh, backend]
+    timeout_minutes: 20
+    skip_when_only:
+      # Some backend tests read frontend .js files, the user docs, VERSION and mkdocs.yml, so those are not listed.
+      - "frontend-react/src/**/*.{jsx,css,svg,png}"
+      - "frontend-react/src/**/*.test.*"
+      - "frontend-react/public/**"
+      - "frontend-react/README.md"
+      - "docs/{setup,technical,architecture,development_guidelines,design-system}.md"
+      - "README.md"
+      - "LICENSE"
+    tests:
+      - "tests/**/*.py"
+  - name: frontend
+    command: [.archon/factory/check.sh, frontend]
+    timeout_minutes: 15
+    skip_when_only:
+      # addons/ is not listed: a frontend test imports an example addon. VERSION is not: the build reads it.
+      - "ui/**"
+      - "rcon_service/**"
+      - "rcon_debug/**"
+      - "ansible/**"
+      - "terraform/**"
+      - "tests/**"
+      - "ql-assets/**"
+      - "configs/**"
+      - "migrations/**"
+      - "scripts/**"
+      - "logging-stack/**"
+      - "host-init/**"
+      - "docs/**"
+      - "*.{md,py,sh}"
+      - "LICENSE"
+      - "Makefile"
+      - "mkdocs.yml"
+      - "ansible.cfg"
+      - "Caddyfile"
+      - "redis.conf"
+    tests:
+      - "frontend-react/src/**/*.test.*"
+# What to do when a part fails. The first match counts. `return` sends the change back to the builder.
+failures:
+  - { name: timeout, timed_out: true, do: retry, max: 1 }
+  # pytest ends with 2 when it cannot collect the tests, such as on a syntax error.
+  - { name: test_failed, exit_codes: [1, 2], do: return }
